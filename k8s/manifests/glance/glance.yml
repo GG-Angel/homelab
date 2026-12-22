@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/not-first/glance-schema/master/schema.json
+pages:
+  - name: Startpage
+    width: slim
+    hide-desktop-navigation: true
+    center-vertically: true
+
+    # kanagawa dark
+    theme:
+      background-color: 240 13 14
+      primary-color: 51 33 68
+      negative-color: 358 100 68
+      contrast-multiplier: 1.2
+
+    columns:
+      - size: full
+        widgets:
+          - type: search
+            search-engine: google
+            autofocus: true
+            bangs:
+              - shortcut: "!yt"
+                title: YouTube
+                url: https://www.youtube.com/results?search_query={QUERY}
+              - shortcut: "!c"
+                title: Claude
+                url: https://claude.ai/new?q={QUERY}
+
+          - type: monitor
+            cache: 1m
+            title: Services
+            sites:
+              - title: Argo CD
+                url: http://argocd.localhost
+                check-url: http://argocd-server.argocd.svc.cluster.local/healthz
+                icon: di:argo-cd
+              - title: Traefik
+                url: http://traefik.localhost
+                check-url: http://traefik.traefik.svc.cluster.local/dashboard/
+                icon: di:traefik
+
+          - type: bookmarks
+            groups:
+              - title: General
+                links:
+                  - title: Gmail
+                    url: https://mail.google.com/mail/u/0/
+                  - title: Github
+                    url: https://github.com/
+              - title: Entertainment
+                links:
+                  - title: YouTube
+                    url: https://www.youtube.com/
+              - title: Social
+                links:
+                  - title: Reddit
+                    url: https://www.reddit.com/
+                  - title: Instagram
+                    url: https://www.instagram.com/
