@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/immich-app/immich-charts/refs/tags/immich-0.14.0/charts/immich/values.schema.json
+controllers:
+  main:
+    containers:
+      main:
+        env:
+          DB_HOSTNAME: immich-postgresql-rw-todo
+          DB_USERNAME: immich-todo
+          DB_DATABASE_NAME: immich-todo
+          DB_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: immich-postgres-user-todo
+                key: password-todo
+
+immich:
+  metrics:
+    enabled: false # todo: set to true once prometheus is set up
+  persistence:
+    library:
+      existingClaim: uhh-todo
+
+valkey:
+  enabled: true
+  persistence:
+    data:
+      enabled: true
+      type: persistentVolumeClaim
+      size: 1Gi
+      accessMode: ReadWriteOnce
+      storageClass: your-class-todo
+
+machine-learning:
+  enabled: false

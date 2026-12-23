@@ -7,27 +7,17 @@ metadata:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
-  source:
-    repoURL: https://traefik.github.io/charts
-    chart: traefik
-    targetRevision: 43.3.1
-    helm:
-      releaseName: traefik
-      valuesObject:
-        ingressRoute:
-          dashboard:
-            enabled: true
-            matchRule: Host(`traefik.localhost`) || Host(`traefik.traefik.svc.cluster.local`)
-            entryPoints:
-              - web
-        providers:
-          kubernetesGateway:
-            enabled: true
-        gateway:
-          listeners:
-            web:
-              namespacePolicy:
-                from: All
+  sources:
+    - repoURL: https://traefik.github.io/charts
+      chart: traefik
+      targetRevision: 43.3.1
+      helm:
+        releaseName: traefik
+        valueFiles:
+          - $values/k8s/manifests/traefik/values.yaml
+    - repoURL: https://github.com/GG-Angel/homelab.git
+      targetRevision: HEAD
+      ref: values
   destination:
     server: https://kubernetes.default.svc
     namespace: traefik
@@ -39,8 +29,4 @@ spec:
       - CreateNamespace=true
       - ServerSideApply=true
     retry:
-      limit: 10
-      backoff:
-        duration: 10s
-        factor: 2
-        maxDuration: 3m
+      limit: 5
