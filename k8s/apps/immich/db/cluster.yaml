@@ -1,0 +1,12 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: immich-pg
+spec:
+  instances: 1
+  storage:
+    size: 32Gi
+  bootstrap:
+    initdb:
+      database: immich
+      owner: immich
