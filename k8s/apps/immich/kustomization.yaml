@@ -3,4 +3,12 @@ kind: Kustomization
 namespace: immich
 resources:
   - app/namespace.yaml
+  - app/library-pvc.yaml
   - db/cluster.yaml
+helmCharts:
+  - name: immich
+    repo: oci://ghcr.io/immich-app/immich-charts
+    version: 0.14.0
+    releaseName: immich
+    namespace: immich
+    valuesFile: app/values.yaml
