@@ -1,19 +1,19 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: infra
+  name: postgres
   namespace: argocd
   annotations:
-    argocd.argoproj.io/sync-wave: "-1"
+    argocd.argoproj.io/sync-wave: "0"
 spec:
   project: default
   source:
     repoURL: https://github.com/GG-Angel/homelab.git
     targetRevision: gg-angel/argo
-    path: k8s/infra
+    path: k8s/infra/postgres
   destination:
     server: https://kubernetes.default.svc
-    namespace: argocd
+    namespace: postgres
   syncPolicy:
     automated:
       selfHeal: true

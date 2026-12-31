@@ -1,17 +1,19 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: apps
+  name: immich
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
 spec:
   project: default
   source:
     repoURL: https://github.com/GG-Angel/homelab.git
     targetRevision: gg-angel/argo
-    path: k8s/apps
+    path: k8s/apps/immich
   destination:
     server: https://kubernetes.default.svc
-    namespace: argocd
+    namespace: immich
   syncPolicy:
     automated:
       prune: true
