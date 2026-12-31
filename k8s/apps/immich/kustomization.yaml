@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: immich
+resources:
+  - app/namespace.yaml
+  - app/library-pvc.yaml
+  - app/http-route.yaml
+  - db/cluster.yaml
+  - db/database.yaml
+helmCharts:
+  - name: immich
+    repo: oci://ghcr.io/immich-app/immich-charts
+    version: 0.14.0
+    releaseName: immich
+    namespace: immich
+    valuesFile: app/values.yaml
