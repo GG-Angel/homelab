@@ -1,7 +1,7 @@
 all: infra apps
 
 infra:
-    kubectl apply -k k8s/infra --server-side
+    kustomize build --enable-helm k8s/infra | kubectl apply --server-side -f -
     kubectl wait -n postgres --for=condition=Available deployment --all --timeout=300s
 
 apps:
