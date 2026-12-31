@@ -9,7 +9,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/GG-Angel/homelab.git
-    targetRevision: main
+    targetRevision: gg-angel/glance
     path: k8s/infra/storage
   destination:
     server: https://kubernetes.default.svc
