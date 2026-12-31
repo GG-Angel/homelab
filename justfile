@@ -1,9 +1,9 @@
 all: infra apps
 
 bootstrap:
-    kubectl apply -k k8s/infra/argocd
+    kubectl apply -k k8s/infra/argocd --server-side
     kubectl wait -n argocd --for=condition=Available deployment --all --timeout=300s
-    kubectl apply -f k8s/root.yaml
+    kubectl apply -f k8s/root.yaml --server-side
 
 infra:
     kustomize build --enable-helm k8s/infra | kubectl apply --server-side -f -
