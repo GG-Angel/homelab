@@ -3,7 +3,9 @@ kind: Kustomization
 namespace: cert-manager
 resources:
   - namespace.yaml
-  - cluster-issuer.yaml
+  - selfsigned-issuer.yaml
+  - ca-issuer.yaml
+  - ca-certificate.yaml
 helmCharts:
   - name: cert-manager
     repo: oci://quay.io/jetstack/charts
