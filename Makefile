@@ -1,4 +1,7 @@
-.PHONY: infra apps
+.PHONY: all infra apps
+.NOTPARALLEL:
+
+all: infra apps
 
 infra:
 	kubectl apply -k k8s/infra --server-side
