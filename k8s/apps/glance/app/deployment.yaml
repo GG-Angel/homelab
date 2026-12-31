@@ -20,3 +20,10 @@ spec:
               cpu: "500m"
           ports:
             - containerPort: 8080
+          volumeMounts:
+            - name: config
+              mountPath: /app/config
+      volumes:
+        - name: config
+          configMap:
+            name: glance
