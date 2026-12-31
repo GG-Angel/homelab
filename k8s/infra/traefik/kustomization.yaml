@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: traefik
 resources:
   - namespace.yaml
+  - certificate.yaml
 helmCharts:
   - name: traefik
     repo: https://traefik.github.io/charts
