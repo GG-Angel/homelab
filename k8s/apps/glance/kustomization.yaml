@@ -5,6 +5,7 @@ resources:
   - app/namespace.yaml
   - app/service.yaml
   - app/deployment.yaml
+  - routing/http-route.yaml
 configMapGenerator:
   - name: glance
     files:
