@@ -9,7 +9,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/GG-Angel/homelab.git
-    targetRevision: gg-angel/argo
+    targetRevision: main
     path: k8s/infra/argocd
   destination:
     server: https://kubernetes.default.svc
