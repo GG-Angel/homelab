@@ -4,6 +4,7 @@ namespace: immich
 resources:
   - app/namespace.yaml
   - app/library-pvc.yaml
+  - app/http-route.yaml
   - db/cluster.yaml
   - db/database.yaml
 helmCharts:

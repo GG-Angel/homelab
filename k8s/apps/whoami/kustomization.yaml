@@ -5,3 +5,4 @@ resources:
   - app/namespace.yaml
   - app/deployment.yaml
   - app/service.yaml
+  - app/http-route.yaml
