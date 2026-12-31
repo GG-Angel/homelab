@@ -5,6 +5,7 @@ resources:
   - app/namespace.yaml
   - app/library-pvc.yaml
   - db/cluster.yaml
+  - db/database.yaml
 helmCharts:
   - name: immich
     repo: oci://ghcr.io/immich-app/immich-charts
