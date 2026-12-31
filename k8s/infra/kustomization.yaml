@@ -7,3 +7,4 @@ resources:
   - storage
   - traefik
   - cert-manager
+  - argocd/http-route.yaml
