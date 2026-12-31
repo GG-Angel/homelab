@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/GG-Angel/homelab.git
     targetRevision: gg-angel/dev
-    path: k8s/infra/argocd
+    path: k8s/infra
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
