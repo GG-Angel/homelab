@@ -8,4 +8,4 @@ resources:
 configMapGenerator:
   - name: glance
     files:
-      - config/glance.yaml
+      - glance.yml=config/glance.yaml
