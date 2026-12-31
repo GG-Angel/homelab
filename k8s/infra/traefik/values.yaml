@@ -32,4 +32,4 @@ ports:
         entryPoint:
           to: websecure
           scheme: https
-          permanent: false
+          permanent: true
