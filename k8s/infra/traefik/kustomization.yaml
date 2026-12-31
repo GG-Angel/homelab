@@ -4,6 +4,7 @@ namespace: traefik
 resources:
   - namespace.yaml
   - certificate.yaml
+  - http-route.yaml
 helmCharts:
   - name: traefik
     repo: https://traefik.github.io/charts

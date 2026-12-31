@@ -28,9 +28,8 @@ pages:
             sites:
               - title: Argo CD
                 icon: di:argo-cd
-                url: http://argocd.k8s.orb.local
-                check-url: http://traefik.k8s.orb.local/healthz
+                url: https://argocd.k8s.orb.local
+                check-url: https://argocd.k8s.orb.local/healthz
               - title: Traefik
                 icon: di:traefik
-                url: http://traefik.k8s.orb.local
-                check-url: http://traefik.k8s.orb.local/dashboard/
+                url: https://traefik.k8s.orb.local/dashboard/
