@@ -33,3 +33,7 @@ pages:
               - title: Traefik
                 icon: di:traefik
                 url: https://traefik.k8s.orb.local/dashboard/
+              - title: Immich
+                icon: di:immich
+                url: https://immich.k8s.orb.local
+                check-url: https://immich.k8s.orb.local/api/server/ping
